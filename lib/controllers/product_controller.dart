@@ -3,15 +3,11 @@ import '../models/product_model.dart';
 import '../services/api_service.dart';
 
 class ProductController extends GetxController {
-  // Reactive list of products
   var products = <Product>[].obs;
+  var isLoading = false.obs;
 
-  // Reactive loading flag
-  var isLoading = false.obs; // <-- make sure you keep .obs
-
-  // Fetch products from API
   void fetchProducts() async {
-    isLoading.value = true; // <-- use .value
+    isLoading.value = true;
     try {
       final response = await ApiService.getProducts();
       products.value =
